@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 10 Cuentas - Presentación Futurista</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Fondo tecnológico animado */
+        .tech-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #001122 0%, #000000 100%);
+            z-index: -3;
+        }
+
+        .circuit-board {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image:
+                linear-gradient(90deg, #00ffff 1px, transparent 1px),
+                linear-gradient(180deg, #00ffff 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: circuitFlow 20s linear infinite;
+        }
+
+        @keyframes circuitFlow {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .particle {
+            position: absolute;
+            background: #00ffff;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: particleFloat 6s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        /* Slides */
+        .slide {
+            display: none;
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            background: linear-gradient(135deg,
+                    rgba(0, 20, 40, 0.95) 0%,
+                    rgba(0, 40, 80, 0.95) 50%,
+                    rgba(0, 20, 40, 0.95) 100%);
+            border-radius: 20px;
+            border: 2px solid #00ffff;
+            box-shadow:
+                0 0 50px rgba(0, 255, 255, 0.3),
+                inset 0 0 50px rgba(0, 255, 255, 0.1);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideEntry 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideEntry {
+            0% {
+                opacity: 0;
+                transform: rotateY(-90deg) translateZ(-200px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: rotateY(0deg) translateZ(0px);
+            }
+        }
+
+        /* Efecto holográfico */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(0, 255, 255, 0.2),
+                    transparent);
+            animation: hologramScan 3s infinite;
+            transform: skewX(-15deg);
+        }
+
+        @keyframes hologramScan {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Elementos tecnológicos */
+        .tech-corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #00ffff;
+        }
+
+        .tech-corner.top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+            animation: techPulse 2s infinite;
+        }
+
+        .tech-corner.top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+            animation: techPulse 2s infinite 0.5s;
+        }
+
+        .tech-corner.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+            animation: techPulse 2s infinite 1s;
+        }
+
+        .tech-corner.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+            animation: techPulse 2s infinite 1.5s;
+        }
+
+        @keyframes techPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(0, 255, 255, 0.7);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+            }
+        }
+
+        /* Tipografía */
+        h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #00ffff;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow:
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.8rem;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p,
+        li {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #b3e5fc;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        /* Iconos tecnológicos */
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            margin-right: 20px;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow:
+                0 0 20px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Grid de características */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg,
+                    rgba(0, 40, 80, 0.6) 0%,
+                    rgba(0, 20, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(5px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow:
+                0 20px 40px rgba(0, 255, 255, 0.2),
+                0 0 50px rgba(0, 255, 255, 0.1);
+            border-color: #00ffff;
+        }
+
+        /* Sistema de navegación */
+        .nav-system {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg,
+                    rgba(0, 20, 40, 0.9) 0%,
+                    rgba(0, 40, 80, 0.9) 100%);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-indicator.active {
+            background: #00ffff;
+            box-shadow:
+                0 0 20px #00ffff,
+                inset 0 0 10px rgba(255, 255, 255, 0.5);
+            transform: scale(1.3);
+        }
+
+        .slide-counter {
+            font-family: 'Orbitron', monospace;
+            color: #00ffff;
+            font-size: 0.9rem;
+            padding: 5px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        /* HUD Elements */
+        .hud-element {
+            position: absolute;
+            font-family: 'Orbitron', monospace;
+            color: #00ffff;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .hud-top-left {
+            top: 25px;
+            left: 25px;
+        }
+
+        .hud-top-right {
+            top: 25px;
+            right: 25px;
+        }
+
+        /* Animaciones de entrada */
+        .animate-in {
+            animation: contentSlideIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .animate-in:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .animate-in:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .animate-in:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .animate-in:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes contentSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glitch effect */
+        .glitch {
+            position: relative;
+            color: #00ffff;
+            font-size: 4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+
+            0%,
+            90%,
+            100% {
+                text-shadow:
+                    0 0 1px #00ffff,
+                    0 0 2px #00ffff,
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff;
+            }
+
+            95% {
+                text-shadow:
+                    2px 0 #ff0080,
+                    -2px 0 #00ffff,
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff;
+            }
+        }
+
+        /* Lista estilizada */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        ul li::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        /* Imagen Windows */
+        .windows-logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #fff;
+            margin: 20px auto;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotateY(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotateY(180deg);
+            }
+        }
+
+        /* Animación especial para GRACIAS */
+        .gracias-container {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .gracias-letter {
+            display: inline-block;
+            font-family: 'Orbitron', monospace;
+            font-size: 6rem;
+            font-weight: 900;
+            color: #00ffff;
+            text-shadow:
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff;
+            margin: 0 10px;
+            animation: letterDance 0.8s ease-in-out forwards;
+            transform: translateY(100px) rotateZ(45deg);
+            opacity: 0;
+        }
+
+        @keyframes letterDance {
+            0% {
+                transform: translateY(100px) rotateZ(45deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translateY(-30px) rotateZ(-10deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0) rotateZ(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Fuegos artificiales */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ffff;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .gracias-letter {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tech-background"></div>
+    <div class="circuit-board"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">WINDOWS.10.SYSTEM</div>
+            <div class="hud-element hud-top-right">ACCOUNTS.MODULE</div>
+
+            <div style="text-align: center; margin-top: 80px;">
+                <h1 class="glitch animate-in">CUENTAS</h1>
+                <h2 class="animate-in">CONFIGURACIÓN WINDOWS 10</h2>
+                <div class="windows-logo animate-in">🪟</div>
+                <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff;">
+                    ADMINISTRACIÓN AVANZADA DE USUARIOS Y ACCESOS
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Tu Información -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">USER.INFO</div>
+            <div class="hud-element hud-top-right">STATUS: ACTIVE</div>
+
+            <h2 class="animate-in">TU INFORMACIÓN</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">👤</span>PERFIL DE USUARIO</h3>
+                    <ul>
+                        <li>Datos del usuario activo actual</li>
+                        <li>Foto de perfil personalizable</li>
+                        <li>Información de administrador/estándar</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🔄</span>TIPOS DE CUENTA</h3>
+                    <ul>
+                        <li><strong>Cuenta Local:</strong> Solo para este equipo</li>
+                        <li><strong>Cuenta Microsoft:</strong> Sincronización en la nube</li>
+                        <li>Conversión entre tipos de cuenta</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                CENTRO DE CONTROL DE IDENTIDAD DIGITAL
+            </p>
+        </div>
+
+        <!-- Slide 3: Correo y Cuentas -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">MAIL.SYNC</div>
+            <div class="hud-element hud-top-right">CLOUD.READY</div>
+
+            <h2 class="animate-in">CORREO Y CUENTAS</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">📧</span>INTEGRACIÓN EMAIL</h3>
+                    <ul>
+                        <li>Outlook, Gmail, Exchange</li>
+                        <li>Configuración automática IMAP/POP3</li>
+                        <li>Sincronización bidireccional</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">📅</span>SERVICIOS VINCULADOS</h3>
+                    <ul>
+                        <li>Aplicación Correo nativa</li>
+                        <li>Calendario sincronizado</li>
+                        <li>Contactos unificados</li>
+                        <li>Cuentas profesionales/escolares</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                ECOSISTEMA DE COMUNICACIÓN INTEGRADO
+            </p>
+        </div>
+
+        <!-- Slide 4: Opciones de Inicio de Sesión -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">BIOMETRIC.AUTH</div>
+            <div class="hud-element hud-top-right">SECURITY.MAX</div>
+
+            <h2 class="animate-in">OPCIONES DE INICIO DE SESIÓN</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🔐</span>MÉTODOS TRADICIONALES</h3>
+                    <ul>
+                        <li>Contraseña alfanumérica</li>
+                        <li>PIN numérico Windows Hello</li>
+                        <li>Contraseña de imagen</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🚀</span>BIOMETRÍA AVANZADA</h3>
+                    <ul>
+                        <li>Reconocimiento facial IR</li>
+                        <li>Huella dactilar capacitiva</li>
+                        <li>Llaves de seguridad USB/NFC</li>
+                        <li>Bloqueo automático inteligente</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                FORTALEZA DIGITAL MULTICAPA
+            </p>
+        </div>
+
+        <!-- Slide 5: Acceso Trabajo/Escuela -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">ENTERPRISE.CONNECT</div>
+            <div class="hud-element hud-top-right">AZURE.AD</div>
+
+            <h2 class="animate-in">ACCESO TRABAJO O ESCUELA</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🏢</span>CONEXIÓN EMPRESARIAL</h3>
+                    <ul>
+                        <li>Red organizacional integrada</li>
+                        <li>Credenciales corporativas</li>
+                        <li>Políticas de seguridad centralizadas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🔗</span>AZURE ACTIVE DIRECTORY</h3>
+                    <ul>
+                        <li>Single Sign-On (SSO)</li>
+                        <li>Autenticación multifactor</li>
+                        <li>Gestión de dispositivos MDM</li>
+                        <li>Acceso a recursos corporativos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                PUENTE HACIA EL ECOSISTEMA CORPORATIVO
+            </p>
+        </div>
+
+        <!-- Slide 6: Familia y Otros Usuarios -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">FAMILY.CONTROL</div>
+            <div class="hud-element hud-top-right">MULTI.USER</div>
+
+            <h2 class="animate-in">FAMILIA Y OTROS USUARIOS</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">👨‍👩‍👧‍👦</span>CONTROL FAMILIAR</h3>
+                    <ul>
+                        <li>Perfiles para menores</li>
+                        <li>Control parental avanzado</li>
+                        <li>Límites de tiempo y aplicaciones</li>
+                        <li>Reportes de actividad</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">👥</span>USUARIOS MÚLTIPLES</h3>
+                    <ul>
+                        <li>Cuentas locales adicionales</li>
+                        <li>Cuentas Microsoft secundarias</li>
+                        <li>Permisos de administrador</li>
+                        <li>Espacios personales aislados</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                ADMINISTRACIÓN MULTIUSUARIO INTELIGENTE
+            </p>
+        </div>
+
+        <!-- Slide 7: Sincronizar Configuración -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">SYNC.CLOUD</div>
+            <div class="hud-element hud-top-right">UNIVERSAL.PROFILE</div>
+
+            <h2 class="animate-in">SINCRONIZAR CONFIGURACIÓN</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">☁️</span>DATOS EN LA NUBE</h3>
+                    <ul>
+                        <li>Contraseñas guardadas</li>
+                        <li>Configuración regional</li>
+                        <li>Preferencias del sistema</li>
+                        <li>Temas y fondos de pantalla</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🔄</span>CONTINUIDAD TOTAL</h3>
+                    <ul>
+                        <li>Mismo perfil en todos los dispositivos</li>
+                        <li>Configuración Edge sincronizada</li>
+                        <li>Aplicaciones y preferencias</li>
+                        <li>Actualización en tiempo real</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                EXPERIENCIA UNIFICADA MULTIPLATAFORMA
+            </p>
+        </div>
+
+        <!-- Slide 8: Conclusión -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">ANALYSIS.COMPLETE</div>
+            <div class="hud-element hud-top-right">SYSTEM.OPTIMIZED</div>
+
+            <h2 class="animate-in">IMPORTANCIA ESTRATÉGICA</h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">🛡️</span>SEGURIDAD INTEGRAL</h3>
+                    <ul>
+                        <li>Control de acceso granular</li>
+                        <li>Autenticación multifactor</li>
+                        <li>Protección de datos personales</li>
+                        <li>Aislamiento de usuarios</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card animate-in">
+                    <h3><span class="tech-icon">⚡</span>EFICIENCIA MÁXIMA</h3>
+                    <ul>
+                        <li>Gestión centralizada</li>
+                        <li>Sincronización automática</li>
+                        <li>Personalización avanzada</li>
+                        <li>Continuidad entre dispositivos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="animate-in" style="text-align: center; font-size: 1.4rem; color: #00ffff; margin-top: 40px;">
+                COLUMNA VERTEBRAL DEL ECOSISTEMA DIGITAL
+            </p>
+        </div>
+
+        <!-- Slide 9: GRACIAS con Fuegos Artificiales -->
+        <div class="slide">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+
+            <div class="hud-element hud-top-left">PRESENTATION.END</div>
+            <div class="hud-element hud-top-right">SUCCESS.100%</div>
+
+            <div class="gracias-container">
+                <div id="graciasText">
+                    <span class="gracias-letter" style="animation-delay: 0.2s;">G</span>
+                    <span class="gracias-letter" style="animation-delay: 0.4s;">R</span>
+                    <span class="gracias-letter" style="animation-delay: 0.6s;">A</span>
+                    <span class="gracias-letter" style="animation-delay: 0.8s;">C</span>
+                    <span class="gracias-letter" style="animation-delay: 1.0s;">I</span>
+                    <span class="gracias-letter" style="animation-delay: 1.2s;">A</span>
+                    <span class="gracias-letter" style="animation-delay: 1.4s;">S</span>
+                </div>
+
+                <p class="animate-in"
+                    style="text-align: center; font-size: 1.8rem; color: #b3e5fc; margin-top: 50px; animation-delay: 2s;">
+                    POR SU ATENCIÓN
+                </p>
+
+                <div class="windows-logo animate-in" style="animation-delay: 2.2s;">🚀</div>
+
+                <p class="animate-in"
+                    style="text-align: center; font-size: 1.4rem; color: #00ffff; animation-delay: 2.4s;">
+                    WINDOWS 10 - CONFIGURACIÓN DE CUENTAS
+                </p>
+            </div>
+
+            <div id="fireworksContainer"></div>
+        </div>
+    </div>
+
+    <div class="nav-system">
+        <div class="nav-indicator active" onclick="goToSlide(0)"></div>
+        <div class="nav-indicator" onclick="goToSlide(1)"></div>
+        <div class="nav-indicator" onclick="goToSlide(2)"></div>
+        <div class="nav-indicator" onclick="goToSlide(3)"></div>
+        <div class="nav-indicator" onclick="goToSlide(4)"></div>
+        <div class="nav-indicator" onclick="goToSlide(5)"></div>
+        <div class="nav-indicator" onclick="goToSlide(6)"></div>
+        <div class="nav-indicator" onclick="goToSlide(7)"></div>
+        <div class="nav-indicator" onclick="goToSlide(8)"></div>
+        <div class="slide-counter"><span id="currentSlide">01</span>/09</div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const navIndicators = document.querySelectorAll('.nav-indicator');
+        const slideCounter = document.getElementById('currentSlide');
+        const totalSlides = slides.length;
+
+        // Generar partículas dinámicas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const size = Math.random() * 4 + 1;
+                const startX = Math.random() * window.innerWidth;
+                const animationDuration = Math.random() * 4 + 4;
+
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = startX + 'px';
+                particle.style.animationDuration = animationDuration + 's';
+
+                const colors = ['#00ffff', '#0080ff', '#40e0d0', '#1e90ff'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                particlesContainer.appendChild(particle);
+
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, animationDuration * 1000);
+            }, 200);
+        }
+
+        // Función para mostrar slide
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                navIndicators[index].classList.remove('active');
+            });
+
+            slides[n].classList.add('active');
+            navIndicators[n].classList.add('active');
+            slideCounter.textContent = (n + 1).toString().padStart(2, '0');
+
+            // Animar elementos del slide
+            const animateElements = slides[n].querySelectorAll('.animate-in');
+            animateElements.forEach((element, index) => {
+                element.style.animation = 'none';
+                element.offsetHeight;
+                element.style.animation = `contentSlideIn 0.8s ease-out ${0.2 + index * 0.2}s forwards`;
+            });
+
+            // Si es la última diapositiva (GRACIAS), activar fuegos artificiales
+            if (n === totalSlides - 1) {
+                setTimeout(() => {
+                    startFireworks();
+                }, 2000);
+            }
+        }
+
+        // Función para fuegos artificiales
+        function startFireworks() {
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#ff0080', '#00ffff', '#ffff00', '#ff8000', '#8000ff', '#00ff80'];
+
+            function createFirework(x, y) {
+                const particleCount = 20;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework';
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                    const angle = (i / particleCount) * Math.PI * 2;
+                    const velocity = 50 + Math.random() * 100;
+                    const dx = Math.cos(angle) * velocity;
+                    const dy = Math.sin(angle) * velocity;
+
+                    particle.style.setProperty('--dx', dx + 'px');
+                    particle.style.setProperty('--dy', dy + 'px');
+                    particle.style.animation = 'explode 1.5s ease-out forwards';
+
+                    container.appendChild(particle);
+
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 1500);
+                }
+            }
+
+            // Crear múltiples fuegos artificiales
+            function randomFirework() {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight * 0.6 + window.innerHeight * 0.2;
+                createFirework(x, y);
+            }
+
+            // Secuencia de fuegos artificiales
+            for (let i = 0; i < 15; i++) {
+                setTimeout(randomFirework, i * 300);
+            }
+        }
+
+        // Navegación
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        // Control por teclado - SOLO FLECHAS
+        document.addEventListener('keydown', function (e) {
+            switch (e.key) {
+                case 'ArrowRight':
+                    e.preventDefault();
+                    nextSlide();
+                    playTechSound();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    prevSlide();
+                    playTechSound();
+                    break;
+            }
+        });
+
+        // Efecto de sonido con vibración
+        function playTechSound() {
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 30, 50]);
+            }
+
+            // Efecto visual de navegación
+            document.body.style.filter = 'brightness(1.2)';
+            setTimeout(() => {
+                document.body.style.filter = 'brightness(1)';
+            }, 100);
+        }
+
+        // Gestos táctiles para móviles
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        });
+
+        function handleGesture() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+                playTechSound();
+            }
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function () {
+            createParticles();
+            showSlide(0);
+        });
+
+        // Preloader para efectos suaves
+        window.addEventListener('load', function () {
+            document.body.style.opacity = '1';
+            document.body.style.transition = 'opacity 0.5s ease-in-out';
+        });
+
+        // Optimización de rendimiento
+        document.addEventListener('visibilitychange', function () {
+            const isVisible = document.visibilityState === 'visible';
+            const particles = document.querySelectorAll('.particle');
+
+            particles.forEach(particle => {
+                particle.style.animationPlayState = isVisible ? 'running' : 'paused';
+            });
+        });
+    </script>
+</body>
+
+</html>
